@@ -1,0 +1,15 @@
+class Doctor {
+  final String id;
+  final String name;
+  final String specialization;
+  final double rating;
+  final List<String> availableSlots;
+
+  Doctor({
+    required this.id,
+    required this.name,
+    required this.specialization,
+    required this.rating,
+    required this.availableSlots,
+  });
+}
