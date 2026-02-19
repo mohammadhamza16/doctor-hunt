@@ -38,6 +38,17 @@ class AppColors {
   static const Color successGreen = Color(0xFF10B981);
   static const Color disabledGreyTrack = Color(0xFFE5E7EB);
 
+  // Dark Mode Specific Colors
+  static const Color darkBackground = Color(0xFF0A0A0A);
+  static const Color darkSurface = Color(0xFF1E1E1E);
+  static const Color darkCard = Color(0xFF252525);
+  static const Color darkBorder = Color(0xFF404040);
+  static const Color darkTextPrimary = Color(0xFFFFFFFF);
+  static const Color darkTextSecondary = Color(0xFFC0C0C0);
+  static const Color darkTextTertiary = Color(0xFFA0A0A0);
+  static const Color darkDivider = Color(0xFF2A2A2A);
+  static const Color darkHover = Color(0xFF2A2A2A);
+
   static const int categoryBottomCircleOpacity = 8;
   static const int categoryTopCircleOpacity = 10;
 }

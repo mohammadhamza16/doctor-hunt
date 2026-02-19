@@ -1,12 +1,25 @@
 import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/usecases/usecase.dart';
 import '../entities/appointment.dart';
 import '../repositories/appointment_repository.dart';
 
-class BookAppointment {
+class BookAppointmentUseCase implements UseCase<void, BookAppointmentParams> {
   final AppointmentRepository repository;
-  BookAppointment(this.repository);
+  BookAppointmentUseCase(this.repository);
 
-  Future<Either<Failure, void>> call(Appointment appointment) {
-    return repository.bookAppointment(appointment);
+  @override
+  Future<Either<Failure, void>> call(BookAppointmentParams params) {
+    return repository.bookAppointment(params.appointment);
   }
+}
+
+class BookAppointmentParams extends Equatable {
+  final Appointment appointment;
+
+  const BookAppointmentParams({required this.appointment});
+
+  @override
+  List<Object> get props => [appointment];
 }

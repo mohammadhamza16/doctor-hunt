@@ -1,36 +1,52 @@
-import 'package:doctor_hunt/core/theme/theme_data/app_dark_theme.dart';
-import 'package:doctor_hunt/core/theme/theme_data/app_light_theme.dart';
-import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'presentation/cubit/theme_state.dart';
 
-enum ThemeMode { light, dark }
+class ThemeCubit extends HydratedCubit<ThemeState> {
+  final SharedPreferences sharedPreferences;
+  static const String _themeKey = 'theme_mode';
 
-class ThemeCubit extends HydratedCubit<ThemeMode> {
-  ThemeCubit() : super(ThemeMode.light);
+  ThemeCubit(this.sharedPreferences) : super(const ThemeLight()) {
+    _loadTheme();
+  }
+
+  void _loadTheme() {
+    final isDark = sharedPreferences.getBool(_themeKey) ?? false;
+    emit(isDark ? const ThemeDark() : const ThemeLight());
+  }
 
   void toggleTheme() {
-    emit(state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light);
+    final newState = state is ThemeLight
+        ? const ThemeDark()
+        : const ThemeLight();
+    sharedPreferences.setBool(_themeKey, newState is ThemeDark);
+    emit(newState);
   }
 
-  void setTheme(ThemeMode mode) {
-    emit(mode);
+  void setLightTheme() {
+    sharedPreferences.setBool(_themeKey, false);
+    emit(const ThemeLight());
   }
 
-  ThemeData get currentTheme {
-    return state == ThemeMode.light
-        ? AppLightTheme.lightTheme
-        : AppDarkTheme.darkTheme;
+  void setDarkTheme() {
+    sharedPreferences.setBool(_themeKey, true);
+    emit(const ThemeDark());
+  }
+
+  bool get isDarkMode => state is ThemeDark;
+
+  @override
+  ThemeState? fromJson(Map<String, dynamic> json) {
+    try {
+      final isDark = json['isDark'] as bool? ?? false;
+      return isDark ? const ThemeDark() : const ThemeLight();
+    } catch (_) {
+      return const ThemeLight();
+    }
   }
 
   @override
-  ThemeMode? fromJson(Map<String, dynamic> json) {
-    final mode = json['themeMode'] as String?;
-    if (mode == 'dark') return ThemeMode.dark;
-    return ThemeMode.light; // Default fallback
-  }
-
-  @override
-  Map<String, dynamic>? toJson(ThemeMode state) {
-    return {'themeMode': state == ThemeMode.dark ? 'dark' : 'light'};
+  Map<String, dynamic>? toJson(ThemeState state) {
+    return {'isDark': state is ThemeDark};
   }
 }

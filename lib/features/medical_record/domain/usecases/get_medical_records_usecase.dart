@@ -1,12 +1,28 @@
 import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/usecases/usecase.dart';
 import '../entities/medical_record.dart';
 import '../repositories/medical_record_repository.dart';
 
-class GetMedicalRecordsUseCase {
+class GetMedicalRecordsUseCase
+    implements UseCase<List<MedicalRecord>, GetMedicalRecordsParams> {
   final MedicalRecordRepository repository;
   GetMedicalRecordsUseCase(this.repository);
 
-  Future<Either<Failure, List<MedicalRecord>>> call(String patientId) {
-    return repository.getMedicalRecords(patientId);
+  @override
+  Future<Either<Failure, List<MedicalRecord>>> call(
+    GetMedicalRecordsParams params,
+  ) {
+    return repository.getMedicalRecords(params.patientId);
   }
+}
+
+class GetMedicalRecordsParams extends Equatable {
+  final String patientId;
+
+  const GetMedicalRecordsParams({required this.patientId});
+
+  @override
+  List<Object> get props => [patientId];
 }
